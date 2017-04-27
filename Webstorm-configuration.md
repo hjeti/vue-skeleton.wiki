@@ -13,9 +13,9 @@ Enable linting errors/warnings in Webstorm
 TODO
 
 ## Code Style
-JavaScript and TypeScript Linting is based on the Airbnb code style. To quickly format code that complies with the linting standards you can use the predefined Code Style.
+JavaScript and TypeScript Linting is based on the Airbnb code style. Use the predefined code style to quickly format code that complies with the linting standards.
 
-JavaScript Code Style
+**JavaScript Code Style**
 1. Download the file [Code Style - Vue Skeleton](https://github.com/hjeti/vue-skeleton/wiki/asset/configuration/Code_Style_-_Vue_Skeleton.xml)
 2. In Webstorm go to File > Settings
 3. In the settings window navigate to Editor > Code Style > JavaScript
