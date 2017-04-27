@@ -9,11 +9,11 @@ Enable linting errors/warnings in Webstorm
 6. Enable 'Automatic Search'
 7. Close the settings window by clicking 'Apply' and then 'OK'
 
-## Code Style
-JavaScript and TypeScript Linting is based on the Airbnb code style. To quickly format code that complies with the linting standards you can use the predefined Code Style.
-
 ## TSLint
 TODO
+
+## Code Style
+JavaScript and TypeScript Linting is based on the Airbnb code style. To quickly format code that complies with the linting standards you can use the predefined Code Style.
 
 JavaScript Code Style
 1. Download the file [Code Style - Vue Skeleton](https://github.com/hjeti/vue-skeleton/wiki/asset/configuration/Code_Style_-_Vue_Skeleton.xml)
