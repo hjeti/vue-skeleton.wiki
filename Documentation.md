@@ -12,19 +12,20 @@
 8. [Component Structure](#component-structure)
 9. [Vuex store modules](#vuex-store-modules)
 10. [VueExposePlugin](#vueexposeplugin)
-11. [Using SVGs](#using-svgs)
-12. [Autoprefixer](#autoprefixer)
-13. [Modernizr](#modernizr)
-14. [Asset management](#asset-management)
+11. [Dependency Injection](#dependency-injection)
+12. [Using SVGs](#using-svgs)
+13. [Autoprefixer](#autoprefixer)
+14. [Modernizr](#modernizr)
+15. [Asset management](#asset-management)
     1. [Types of assets](#types-of-assets)
     2. [Referencing assets processed by webpack](#referencing-assets-processed-by-webpack)
     3. [Referencing static assets](#referencing-static-assets)
-15. [Previewing a build](#previewing-a-build)
-16. [Polyfill configuration](#polyfill-configuration)
-17. [Localization support](#localization-support)
-18. [Application startup](#application-startup)
-19. [Pre-push hooks](#pre-push-hooks)
-20. [Code splitting](#code-splitting)
+16. [Previewing a build](#previewing-a-build)
+17. [Polyfill configuration](#polyfill-configuration)
+18. [Localization support](#localization-support)
+19. [Application startup](#application-startup)
+20. [Pre-push hooks](#pre-push-hooks)
+21. [Code splitting](#code-splitting)
 
 ## Prerequisite
 Node 6.x.x or higher
@@ -106,7 +107,7 @@ Seng-config environments can extend each other for easy configuration.
 All the app configuration related files are stored in `src/config`:
 
 * `config.js`: Contains the config and the environment logic. The environment is set based on the host.
-* `configManager`: The instance of the ConfigManger that is used to retrieve all the config from `config.js`. Check the [documentation](https://rawgit.com/MediaMonks/seng-config/master/doc/typedoc/classes/_lib_configmanager_.configmanager.html) for all available methods.
+* `configManager`: Is available using Dependency Injection reference `data/Injectables.js`.Check the [documentation](https://rawgit.com/MediaMonks/seng-config/master/doc/typedoc/classes/_lib_configmanager_.configmanager.html) for all available methods.
 * `localeConfig.js`: Contains the locale config.
 
 ## SCSS
@@ -229,6 +230,9 @@ With the plugin:
 The VueExposePlugin is registered in the `startUp.js`. By default it exposes page and config enums and the configmanager instance.
 
 **NOTE: VueExposePlugin adds everything on the Vue prototype so watch out for naming conflicts and expose only what is really needed.**
+
+## Dependency Injection
+TODO
 
 ## Using SVGs
 
