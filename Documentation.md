@@ -106,7 +106,7 @@ Seng-config environments can extend each other for easy configuration.
 All the app configuration related files are stored in `src/config`:
 
 * `config.js`: Contains the config and the environment logic. The environment is set based on the host.
-* `configManagerInstance.js`: The instance of the ConfigManger that is used to retrieve all the config from `config.js`. Check the [documentation](https://rawgit.com/MediaMonks/seng-config/master/doc/typedoc/classes/_lib_configmanager_.configmanager.html) for all available methods.
+* `configManager`: The instance of the ConfigManger that is used to retrieve all the config from `config.js`. Check the [documentation](https://rawgit.com/MediaMonks/seng-config/master/doc/typedoc/classes/_lib_configmanager_.configmanager.html) for all available methods.
 * `localeConfig.js`: Contains the locale config.
 
 ## SCSS
@@ -301,11 +301,13 @@ development/build.
 These variables are available in the config ```src/config/config.js``` and getting them using the ConfigManager is easy:
 
 ```javascript
-import configManagerInstance from 'config/configManagerInstance';
+import { getValue } from 'util/injector';
+import { CONFIG_MANAGER } from 'data/Injectables';
 import { VariableNames } from 'data/enum/configNames';
 
-const backgroundImage = `${configManagerInstance.getVariable(VariableNames.VERSIONED_STATIC_ROOT)}image/background.png`;
-const shareImage = `${configManagerInstance.getVariable(VariableNames.STATIC_ROOT)}image/share.png`;
+const configManager = getValue(CONFIG_MANAGER);
+const backgroundImage = `${configManager.getVariable(VariableNames.VERSIONED_STATIC_ROOT)}image/background.png`;
+const shareImage = `${configManager.getVariable(VariableNames.STATIC_ROOT)}image/share.png`;
 ```
 
 Inside a Vue component it's also possible to reference the ConfigManager by using  ```this.$config```:
