@@ -262,7 +262,7 @@ Managing and working with assets is important. The Vue skeleton comes with a has
 * Assets that are processed by webpack
 
 Assets that need to be processed by webpack are stored in the ```src/asset``` folder.
-Examples of those assets are fonts, images, SVGs and SCSS files. Reference these files in .vue templates can be done by prepending ~.
+Examples of those assets are fonts, images, SVGs and SCSS files. Referencing these files in .vue templates can be done by prepending ~.
 
 #### Referencing assets processed by webpack
 
