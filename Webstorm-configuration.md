@@ -1,3 +1,15 @@
+## ESLint
+Enable linting errors/warnings in Webstorm
+
+1. In Webstorm go to File > Settings
+2. In the settings menu go to Languages & Frameworks > JavaScript > Code Quality Tools > ESLint
+3. Check Enable
+4. Browse the ESLint package by clicking the '...' Button.
+5. Locate current project root and go to node_modules > eslint
+6. Enable 'Automatic Search'
+7. Close the settings window by clicking 'Apply' and then 'OK'
+
+## Code Style
 JavaScript and TypeScript Linting is based on the Airbnb code style. To quickly format code that complies with the linting standards you can use the predefined Code Style.
 
 JavaScript Code Style
