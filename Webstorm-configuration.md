@@ -19,7 +19,7 @@ JavaScript and TypeScript Linting is based on the Airbnb code style. Use the pre
 1. Download the file [Code Style - Vue Skeleton](https://github.com/hjeti/vue-skeleton/wiki/asset/configuration/Code_Style_-_Vue_Skeleton.xml)
 2. In Webstorm go to File > Settings
 3. In the settings window navigate to Editor > Code Style > JavaScript
-4. Click 'Manage'
+4. Click the cog wheel icon (on older Webstorm versions 'Manage')
 5. In the 'Code Style Schemes' window Click 'Import' and choose 'Intellij IDEA code style XML'
 6. Browse to the downloaded code style file (Code_Style_-_Vue_Skeleton.xml)
 7. Click 'OK' and close the 'Code Styles Schemes'
