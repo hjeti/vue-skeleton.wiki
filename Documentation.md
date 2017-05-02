@@ -46,6 +46,7 @@ After cloning run ```npm install``` (when using yarn run ```yarn install```) in 
 ## NPM Commands
 
 * ```npm run dev```: Starts the development server
+* ```npm run dev-dhr```: Starts the development server without hot reloading
 * ```npm run build```: Creates a build
 * ```npm run preview```: Previews the latest build in the browser
 * ```npm run eslint```: Runs eslint
