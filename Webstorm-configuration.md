@@ -12,6 +12,9 @@ Enable linting errors/warnings in Webstorm
 ## TSLint
 TODO
 
+## SCSSLint
+TODO
+
 ## Code Style
 JavaScript and TypeScript Linting is based on the Airbnb code style. Use the predefined code style to quickly format code that complies with the linting standards.
 
