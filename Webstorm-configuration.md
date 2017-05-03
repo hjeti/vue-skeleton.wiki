@@ -1,5 +1,5 @@
 ## ESLint
-Enable linting errors/warnings in Webstorm
+Enabling linting errors/warnings in Webstorm
 
 1. In Webstorm go to File > Settings
 2. In the settings menu go to Languages & Frameworks > JavaScript > Code Quality Tools > ESLint
@@ -10,7 +10,17 @@ Enable linting errors/warnings in Webstorm
 7. Close the settings window by clicking 'Apply' and then 'OK'
 
 ## TSLint
-TODO
+Enabling linting errors/warnings in Webstorm
+
+1. In Webstorm go to File > Settings
+2. In the settings menu go to Languages & Frameworks > TypeScript > TSLint
+3. Check Enable
+4. Browse the TSLint package by clicking the '...' Button
+5. Locate the current project root and go to node_modules > tslint
+6. Enable 'Configuration file'
+7. Browse to the configuration file by clicking the '...' Button
+8. Navigate to the root of the project and select the `.tslintrc.js` file
+9. Close the settings window by clicking 'Apply' and then 'OK'
 
 ## SCSSLint
 TODO
