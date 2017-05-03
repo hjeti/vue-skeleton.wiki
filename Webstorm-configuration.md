@@ -25,4 +25,14 @@ JavaScript and TypeScript Linting is based on the Airbnb code style. Use the pre
 7. Click 'OK' and close the 'Code Styles Schemes'
 8. Close the settings window by clicking 'Apply' and then 'OK'
 
-Existing code can now be easily formatted using 'CRTL + ALT + L' on windows or '⌥ + ⌘ + L' on Mac.
+Existing code can now be easily formatted using 'CTRL + ALT + L' on windows or '⌥ + ⌘ + L' on Mac.
+
+## Trailing spaces
+
+ESlint/TSLint doesn't like trailing spaces and developers don't like to remove trailing spaces. Luckily Webstorm has a feature that can automatically remove trailing spaces on save. 
+
+1. In Webstorm go to File > Settings
+2. In the settings menu go to Editor > General
+3. Select 'All' in the dropdown after 'Strip trailing spaces on Save':
+4. Disable 'Always keep trailing spaces on caret line'
+5. Close the settings window by clicking 'Apply' and then 'OK'
