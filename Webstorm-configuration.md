@@ -40,7 +40,7 @@ ESlint/TSLint doesn't like trailing spaces and developers don't like to remove t
 4. Disable 'Always keep trailing spaces on caret line'
 5. Close the settings window by clicking 'Apply' and then 'OK'
 
-## Hotreloading Issues
+## Hot Reloading Issues
 
 It can happen that webpack doesn't compiles or automatically updates/refreshes the website when a change to a file is made. This is caused by the 'safe write' setting of Webstorm so it's best to disable 'safe write'.
 
