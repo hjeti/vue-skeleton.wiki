@@ -40,7 +40,11 @@ Enabling SCSSLint in Webstorm.
 ## Code Style
 JavaScript and TypeScript Linting is based on the Airbnb code style. Use the predefined code style to quickly format code that complies with the linting standards.
 
-**JavaScript code style**
+This code style is applied to:
+- JavaScript
+- TypeScript
+- JSON
+
 1. Download the file [Code Style - Vue Skeleton](https://github.com/hjeti/vue-skeleton/wiki/asset/configuration/Code_Style_-_Vue_Skeleton.xml)
 2. In Webstorm go to File > Settings
 3. In the settings window navigate to Editor > Code Style > JavaScript
