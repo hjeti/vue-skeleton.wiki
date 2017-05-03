@@ -23,7 +23,19 @@ Enabling linting errors/warnings in Webstorm
 9. Close the settings window by clicking 'Apply' and then 'OK'
 
 ## SCSSLint
-TODO
+Enabling SCSSLint in Webstorm.
+
+1. Install [scss-lint](https://github.com/brigade/scss-lint#installation) (You might need to install ruby and [rubygem](https://rubygems.org/pages/download) first)
+2. Download and install the [plugin](https://plugins.jetbrains.com/plugin/7530-scss-lint)
+3. In Webstorm go to File > Settings
+4. In the settings menu go to Other Settings > SCSS Lint
+5. Check Enable
+6. Browse to the SCSS Lint executable by clicking the '...' Button
+7. Navigate to the bin folder of your ruby installation en select `scss-lint.bat`
+8. Enable 'Use specific config file'
+9. Browse to the config by clicking the '...' Button
+10. Navigate to the root of the project and select the `.scss-lint.yml` file
+11. Close the settings window by clicking 'Apply' and then 'OK'
 
 ## Code Style
 JavaScript and TypeScript Linting is based on the Airbnb code style. Use the predefined code style to quickly format code that complies with the linting standards.
