@@ -113,6 +113,8 @@ All the app configuration related files are stored in `src/config`:
 * `configManager`: Is available using Dependency Injection reference `data/Injectables.js`.Check the [documentation](https://rawgit.com/MediaMonks/seng-config/master/doc/typedoc/classes/_lib_configmanager_.configmanager.html) for all available methods.
 * `localeConfig.js`: Contains the locale config.
 
+A ConfigManager instance is exposed to all Vue components as `$config`. In other places the [injector](#dependency-injection) needs to be used to get the ConfigManager instance.
+
 ## SCSS
 
 Vue skeleton uses SCSS for styling. It uses CSS modules to local scope the styling of Vue components.
