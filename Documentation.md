@@ -264,7 +264,7 @@ It's also possible to setup different injects based on environment, build type e
 
 ## Axios
 
-The skeleton uses (Axios)[https://github.com/mzabriskie/axios] for http requests. 
+The skeleton uses [Axios](https://github.com/mzabriskie/axios) for http requests. 
 
 Axios is exposed to all Vue components as `$http`. In other places axios needs to be imported first before use:
 
