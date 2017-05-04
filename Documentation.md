@@ -233,7 +233,32 @@ The VueExposePlugin is registered in the `startUp.js`. By default it exposes pag
 **NOTE: VueExposePlugin adds everything on the Vue prototype so watch out for naming conflicts and expose only what is really needed.**
 
 ## Dependency Injection
-TODO
+
+Some instances of classes need to accessed in multiple places across an application. Using singletons to fix this problem is not a great solution, because it prevents creating multiple instances of the same class. Vue skeleton has a simple solution to fix this problem. Instances are registered with a name in the injector. With that same name it's also possible to get the instance from the injector. Before Vue is initialized the `setupInjects` function is called from the `bootstrap.js` where injects can be setup. This makes sure that the inject is there when it's needed.
+
+Example:
+```javascript
+// setupInjects.js
+import { CONFIG_MANAGER } from 'data/Injectables';
+import config from 'config/config';
+import ConfigManager from 'seng-config';
+import { setValue } from './injector';
+
+const setupInjects = () => {
+	const configManager = new ConfigManager();
+	configManager.init(config.config, config.environment);
+
+	setValue(CONFIG_MANAGER, configManager);
+};
+
+// somewhere else in the application
+import { getValue} from 'util/injector';
+import { CONFIG_MANAGER } from 'data/Injectables';
+
+const configManager = getValue(CONFIG_MANAGER);
+const apiURL = configManager.getURL('api');
+```
+It's also possible to setup different injects based on environment, build type etc. This makes it possible to use a stub gateway in development but a real gateway in a production build without changing code.
 
 ## Using SVGs
 
