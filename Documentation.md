@@ -13,20 +13,21 @@
 9. [Vuex store modules](#vuex-store-modules)
 10. [VueExposePlugin](#vueexposeplugin)
 11. [Dependency Injection](#dependency-injection)
-12. [Gateway](#gateway)
-13. [Using SVGs](#using-svgs)
-14. [Autoprefixer](#autoprefixer)
-15. [Modernizr](#modernizr)
-16. [Asset management](#asset-management)
+12. [Axios](#axios)
+13. [Gateway](#gateway)
+14. [Using SVGs](#using-svgs)
+15. [Autoprefixer](#autoprefixer)
+16. [Modernizr](#modernizr)
+17. [Asset management](#asset-management)
     1. [Types of assets](#types-of-assets)
     2. [Referencing assets processed by webpack](#referencing-assets-processed-by-webpack)
     3. [Referencing static assets](#referencing-static-assets)
-17. [Previewing a build](#previewing-a-build)
-18. [Polyfill configuration](#polyfill-configuration)
-19. [Localization support](#localization-support)
-20. [Application startup](#application-startup)
-21. [Pre-push hooks](#pre-push-hooks)
-22. [Code splitting](#code-splitting)
+18. [Previewing a build](#previewing-a-build)
+19. [Polyfill configuration](#polyfill-configuration)
+20. [Localization support](#localization-support)
+21. [Application startup](#application-startup)
+22. [Pre-push hooks](#pre-push-hooks)
+23. [Code splitting](#code-splitting)
 
 ## Prerequisite
 Node 6.x.x or higher
@@ -261,9 +262,21 @@ const apiURL = configManager.getURL('api');
 ```
 It's also possible to setup different injects based on environment, build type etc. This makes it possible to use a stub gateway in development but a real gateway in a production build without changing code.
 
+## Axios
+
+The skeleton uses (Axios)[https://github.com/mzabriskie/axios] for http requests. 
+
+Axios is exposed to all Vue components as `$http`. In other places axios needs to be imported first before use:
+
+```javascript
+import axios from 'axios';
+
+axios.get('en-gb.json').then((response) => console.log(response.data));
+```
+
 ## Gateway
 
-The skeleton uses Axios for http requests. It also comes with an Axios based gateway to communicate with the backend.
+The skeleton also comes with an preconfigured Axios based gateway to communicate with the backend.
 
 The gateway is setup in `util/setupInjects.js`. The api url can be changed in the config. It also has an interceptor setup for easy retrieval of data returned by the gateway. All data that is returned from the gateway is added directly to the response instead of the data property of the response:
 
