@@ -52,7 +52,7 @@ This code style is applied to:
 7. Click 'OK' and close the 'Code Styles Schemes'
 8. Close the settings window by clicking 'Apply' and then 'OK'
 
-Existing code can now be easily formatted using 'CTRL + ALT + L' on windows or '⌥ + ⌘ + L' on Mac.
+Existing code can now be easily formatted using `CTRL + ALT + L` on windows or `⌥ + ⌘ + L` on Mac.
 
 ## Trailing spaces
 
