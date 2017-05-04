@@ -19,7 +19,7 @@ Enabling linting errors/warnings in Webstorm
 5. Locate the current project root and go to node_modules > tslint
 6. Enable 'Configuration file'
 7. Browse to the configuration file by clicking the '...' Button
-8. Navigate to the root of the project and select the `.tslintrc.js` file
+8. Navigate to the root of the project and select the `.tslintrc.js` file. **NOTE:** When you are on a mac and you don't see the file you have to press `Cmd+Shift+.` to toggle hidden files. Sometimes you have to navigate back to the parent folder before seeing hidden files.
 9. Close the settings window by clicking 'Apply' and then 'OK'
 
 ## SCSSLint
@@ -32,9 +32,7 @@ Enabling SCSSLint in Webstorm.
 5. Check Enable
 6. Browse to the SCSS Lint executable by clicking the '...' Button
 7. Navigate to the bin folder of your ruby installation en select `scss-lint.bat`
-8. Enable 'Use specific config file'
-9. Browse to the config by clicking the '...' Button
-10. Navigate to the root of the project and select the `.scss-lint.yml` file
+8. Enable 'Let scss-lint search for config in current directory or user home'
 11. Close the settings window by clicking 'Apply' and then 'OK'
 
 ## Code Style
