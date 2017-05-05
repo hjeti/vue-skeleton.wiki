@@ -49,7 +49,7 @@ After cloning run ```npm install``` (when using yarn run ```yarn install```) in 
 
 * ```npm run dev```: Starts the development server
 * ```npm run dev-dhr```: Starts the development server without hot reloading
-* ```npm run build```: Creates a build
+* ```npm run build```: Creates a build. It's also possible to override the publicPath by using: `npm run build -- --publicPath=/v/vue-skeleton/`
 * ```npm run preview```: Previews the latest build in the browser
 * ```npm run eslint```: Runs eslint
 * ```npm run tslint```: Runs tslint
