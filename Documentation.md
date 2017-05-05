@@ -28,6 +28,7 @@
 21. [Application startup](#application-startup)
 22. [Pre-push hooks](#pre-push-hooks)
 23. [Code splitting](#code-splitting)
+24. [Setting up a proxy](#setting-up-a-proxy)
 
 ## Prerequisite
 Node 6.x.x or higher
@@ -478,3 +479,11 @@ It's also possible to group multiple pages in a seperate bundle by giving them t
 In the example above the chunkname is set to `HomePage`.
 
 [More info](https://webpack.js.org/guides/code-splitting-async/#require-ensure-)
+
+## Setting up a (api)proxy
+
+The development server runs on node and only serves Vue skeleton files. This can cause problems when a project also has a backend. The backend runs on a different domain or a different port. Vue skeleton has proxy functionality build in so the backend can be accessed in the same way as on the production server. 
+
+Proxies can be setup in the config (`config/index.js`). The dev config contains a proxyTable property where proxies can be added. 
+
+
