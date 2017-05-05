@@ -484,7 +484,7 @@ In the example above the chunkname is set to `HomePage`.
 
 The development server runs on node and only serves Vue skeleton files. This can cause problems when a project also has a backend. The backend runs on a different domain or a different port. Vue skeleton has proxy functionality build in so the backend can be accessed in the same way as on the production server. 
 
-Proxies can be setup in the config (`config/index.js`). The dev config contains a proxyTable property where proxies can be added. 
+Proxies can be setup in the config (`config/index.js`). The dev config contains a proxyTable property where proxies can be added. The server always needs to be restarted when a change is made.
 
 Example:
 ```javascript
