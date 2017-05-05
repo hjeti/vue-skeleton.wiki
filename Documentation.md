@@ -28,7 +28,7 @@
 21. [Application startup](#application-startup)
 22. [Pre-push hooks](#pre-push-hooks)
 23. [Code splitting](#code-splitting)
-24. [Setting up a proxy](#setting-up-a-proxy)
+24. [Setting up a (api)proxy](#setting-up-a-apiproxy)
 
 ## Prerequisite
 Node 6.x.x or higher
@@ -485,5 +485,13 @@ In the example above the chunkname is set to `HomePage`.
 The development server runs on node and only serves Vue skeleton files. This can cause problems when a project also has a backend. The backend runs on a different domain or a different port. Vue skeleton has proxy functionality build in so the backend can be accessed in the same way as on the production server. 
 
 Proxies can be setup in the config (`config/index.js`). The dev config contains a proxyTable property where proxies can be added. 
+
+Example:
+```javascript
+proxyTable: {'/api': {target: 'https://localhost/project', changeOrigin: true}},
+```
+When a call is made to `/api` it will be proxied to `https://localhost/project/api`. The source url (`/api` in this case) has to exist on the target, because the source url will be added to the target when a call is made.
+
+[More info](https://github.com/chimurai/http-proxy-middleware)
 
 
