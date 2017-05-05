@@ -302,6 +302,8 @@ const gateway = getValue(GATEWAY);
 gateway.get('/init').then(response => console.log(reponse.data));
 ```
 
+Read the [Gateway API spec](https://github.com/mediamonks/documents/blob/master/rest-api-specification.md) for more information about gateway response types.
+
 ## Using SVGs
 
 It is super easy to use SVGs in Vue skeleton.
