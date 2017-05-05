@@ -492,6 +492,6 @@ proxyTable: {'/api': {target: 'https://localhost/project', changeOrigin: true}},
 ```
 When a call is made to `/api` it will be proxied to `https://localhost/project/api`. The source url (`/api` in this case) has to exist on the target, because the source url will be added to the target when a call is made.
 
-[More info](https://github.com/chimurai/http-proxy-middleware)
+[More info and configuration options](https://github.com/chimurai/http-proxy-middleware)
 
 
