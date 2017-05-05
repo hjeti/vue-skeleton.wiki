@@ -286,10 +286,12 @@ The gateway is setup in `util/setupInjects.js`. The api url can be changed in th
 // default axios
 response.data.data
 response.data.pagination
+response.data.error.message
 
 // vue skeleton
 response.data
 response.pagination
+response.error.message
 ```
 
 The gateway is exposed to all Vue components as `$gateway`. In other places the injector needs to be used to get the gateway instance:
@@ -299,7 +301,7 @@ import { getValue} from 'util/injector';
 import { GATEWAY } from 'data/Injectables';
 
 const gateway = getValue(GATEWAY);
-gateway.get('/init').then(response => console.log(reponse.data));
+gateway.get('/init').then(response => console.log(response.data));
 ```
 
 Read the [Gateway API spec](https://github.com/mediamonks/documents/blob/master/rest-api-specification.md) for more information about gateway response types.
