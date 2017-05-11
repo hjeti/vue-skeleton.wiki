@@ -349,7 +349,7 @@ A image is located in ```src/asset/image/example.png``` to reference this image 
 
 **.scss example*
 A image is located in ```src/asset/image/example.png``` to reference this image so it can be picked up by webpack use the following syntax
-```background-image: url(asset/image/example.png);```
+```background-image: url(~asset/image/example.png);```
 
 #### Referencing static assets
 There are two folders for static assets:
