@@ -36,8 +36,6 @@
 - [Yarn 0.2x.x](https://yarnpkg.com/en/docs/install) or higher
 
 ## Installation
-It's advisible to use Yarn for managing dependencies.
-
 ```git clone https://github.com/hjeti/vue-skeleton.git```
 
 After cloning run ```yarn``` in the project root to get started.
