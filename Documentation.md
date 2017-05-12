@@ -31,9 +31,9 @@
 24. [Setting up a (api)proxy](#setting-up-a-apiproxy)
 
 ## Prerequisite
-- Node 6.x.x or higher
-- NPM 3.x.x or higher
-- Yarn 0.2x.x or higher
+- [Node 6.x.x](https://nodejs.org/en/download/) or higher
+- [NPM 3.x.x](https://nodejs.org/en/download/) or higher
+- [Yarn 0.2x.x](https://yarnpkg.com/en/docs/install) or higher
 
 ## Installation
 ```git clone https://github.com/hjeti/vue-skeleton.git```
