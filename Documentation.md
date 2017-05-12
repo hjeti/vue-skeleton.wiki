@@ -2,7 +2,7 @@
 1. [Prerequisite](#prerequisite)
 2. [Installation](#installation)
 3. [Code/Folder conventions](#codefolder-conventions)
-4. [NPM Commands](#npm-commands)
+4. [Yarn Commands](#yarn-commands)
 5. [Seng generator templates](#seng-generator-templates)
 6. [Configuration](#configuration)
 	1. [Webpack configuration](#webpack-configuration)
@@ -33,11 +33,12 @@
 ## Prerequisite
 Node 6.x.x or higher
 NPM 3.x.x or higher
+Yarn 0.2x.x or higher
 
 ## Installation
 ```git clone https://github.com/hjeti/vue-skeleton.git```
 
-After cloning run ```npm install``` (when using yarn run ```yarn install```) in the project root to get started.
+After cloning run ```yarn``` in the project root to get started.
 
 ## Code/Folder conventions
 
@@ -46,18 +47,16 @@ After cloning run ```npm install``` (when using yarn run ```yarn install```) in 
 * Every page name is appended with Page
 * Always use the PascalCase formatting for components in templates ```<ScrollBar/>```
 
-## NPM Commands
+## Yarn Commands
 
-* ```npm run dev```: Starts the development server
-* ```npm run dev-dhr```: Starts the development server without hot reloading
-* ```npm run build```: Creates a build. It's also possible to override the publicPath by using: `npm run build -- --publicPath=/v/vue-skeleton/`
-* ```npm run preview```: Previews the latest build in the browser
-* ```npm run eslint```: Runs eslint
-* ```npm run tslint```: Runs tslint
-* ```npm run svg```: Process and optimize SVGs for use with the Icon component
-* ```npm run analyze```: Analyze webpack bundle after a build using [Webpack Bundle Analyzer](https://github.com/th0r/webpack-bundle-analyzer)
-
-When using [yarn](https://yarnpkg.com) just replace ```npm run``` commands with ```yarn```.
+* ```yarn dev```: Starts the development server
+* ```yarn dev-dhr```: Starts the development server without hot reloading
+* ```yarn build```: Creates a build. It's also possible to override the publicPath by using: `yarn build -- --publicPath=/v/vue-skeleton/`
+* ```yarn preview```: Previews the latest build in the browser
+* ```yarn eslint```: Runs eslint
+* ```yarn tslint```: Runs tslint
+* ```yarn svg```: Process and optimize SVGs for use with the Icon component
+* ```yarn analyze```: Analyze webpack bundle after a build using [Webpack Bundle Analyzer](https://github.com/th0r/webpack-bundle-analyzer)
 
 ## Seng generator templates
 
@@ -312,7 +311,7 @@ Read the [Gateway API spec](https://github.com/mediamonks/documents/blob/master/
 It is super easy to use SVGs in Vue skeleton.
 
 * Add SVGs to the following folder ```asset/svg```
-* Run ```npm run svg``` to optimize SVGs and copy them to the ```src/asset/svg``` folder
+* Run ```yarn svg``` to optimize SVGs and copy them to the ```src/asset/svg``` folder
 * Use them in the Icon component ```<Icon name="check" class="icon-check" />```
 
 The Icon component is globally registered in Vue allowing it to be used directly without importing and registering
@@ -399,7 +398,7 @@ Reference the [configuration chapter](#configuration) for more information.
 
 ## Previewing a build
 
-After creating a new build it is possible to preview it by running the ```npm run preview``` command.
+After creating a new build it is possible to preview it by running the ```yarn preview``` command.
 Due to config differences between development and production it may occur that it runs perfectly fine on development
 but not in a production build.
 It is good to test builds on a regular basis to avoid issues when deploying to an environment.
