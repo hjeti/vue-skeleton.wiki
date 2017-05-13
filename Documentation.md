@@ -389,11 +389,13 @@ The VueExpose plugin sets a $versionRoot and $staticRoot variables which allows 
 **Within a component**
 ```javascript
 const video = `${this.$versionRoot}video/intro.mp4`;
+const video = `${this.$staticRoot}intro.mp4`;
 ```
 
 **Within a .vue template**
 ```javascript
 <img :src="`${this.$versionRoot}image/example.jpg`" />
+<img :src="`${this.$staticRoot}example.jpg`" />
 ```
 
 Reference the [configuration chapter](#configuration) for more information.
