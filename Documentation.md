@@ -374,8 +374,6 @@ process.env.STATIC_ROOT
 **Prefixing paths** using these variables **is important** not using them can result in unresolvable assets during
 development/build.
 
-These variables are available in the config ```src/config/config.js``` and getting them using the ConfigManager is easy:
-
 ```javascript
 import { getValue } from 'util/injector';
 import { CONFIG_MANAGER } from 'data/Injectables';
@@ -386,12 +384,16 @@ const backgroundImage = `${configManager.getVariable(VariableNames.VERSIONED_STA
 const shareImage = `${configManager.getVariable(VariableNames.STATIC_ROOT)}image/share.png`;
 ```
 
-Inside a Vue component it's also possible to reference the ConfigManager by using  ```this.$config```:
+The VueExpose plugin sets a $versionRoot and $staticRoot variables which allows easy access to version root. These variables are **only** available in a Vue component or Vue template.
 
+**Within a component**
 ```javascript
-import { VariableNames } from 'data/enum/configNames';
+const video = `${this.$versionRoot}video/intro.mp4`;
+```
 
-const video = `${this.$config.getVariable(VariableNames.VERSIONED_STATIC_ROOT)}video/intro.mp4`;
+**Within a *.vue template**
+```javascript
+<img :src="`${this.$versionRoot}image/example.jpg`" />
 ```
 
 Reference the [configuration chapter](#configuration) for more information.
