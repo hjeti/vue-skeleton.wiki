@@ -384,7 +384,7 @@ const backgroundImage = `${configManager.getVariable(VariableNames.VERSIONED_STA
 const shareImage = `${configManager.getVariable(VariableNames.STATIC_ROOT)}image/share.png`;
 ```
 
-The VueExpose plugin sets $versionRoot and $staticRoot variables which allows easy access to version/static root. These variables are **only** available in a Vue component or Vue template.
+The [VueExposePlugin](#vueexposeplugin) sets $versionRoot and $staticRoot variables which allows easy access to version/static root. These variables are **only** available in a Vue component or Vue template.
 
 **Within a component**
 ```javascript
