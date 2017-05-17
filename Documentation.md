@@ -239,7 +239,7 @@ The VueExposePlugin is registered in the `startUp.js`. By default it exposes pag
 
 ## Dependency Injection
 
-Some instances of classes need to accessed in multiple places across an application. Using singletons to fix this problem is not a great solution, because it prevents creating multiple instances of the same class. Vue skeleton has a simple solution to fix this problem. Instances are registered with a name in the injector. Using the registered name makes it possible to get the instance from the injector. Before Vue is initialized the `setupInjects` function is called from the `bootstrap.js` where injects can be setup. This makes sure that the inject is available before the app/website is initialized.
+Some instances of classes need to accessed in multiple places across an application. Using singletons to fix this problem is not a great solution, because it prevents creating multiple instances of the same class. Vue skeleton has a simple solution to fix this problem. Instances are registered with a name in the injector. Using the registered name makes it possible to get the instance from the injector. Before Vue is initialized the `setupInjects` function is called from the `bootstrap.js` where injects can be setup. This makes sure that the injects are available before the app/website is initialized.
 
 Example:
 ```javascript
