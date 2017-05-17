@@ -51,8 +51,8 @@ After cloning run ```yarn``` in the project root to get started.
 
 * ```yarn dev```: Starts the development server
 * ```yarn dev-dhr```: Starts the development server without hot reloading
-* ```yarn build```: Creates a build. It's also possible to override the publicPath by using: `yarn build -- --publicPath=/v/vue-skeleton/`
-* ```yarn preview```: Previews the latest build in the browser
+* ```yarn build```: Creates a build. To override the publicPath use: `yarn build -- --publicPath=/v/vue-skeleton/`
+* ```yarn preview```: Preview the latest build in the browser
 * ```yarn eslint```: Runs eslint
 * ```yarn tslint```: Runs tslint
 * ```yarn svg```: Process and optimize SVGs for use with the Icon component
@@ -137,15 +137,16 @@ A component consists of 4 files:
 * `{Name}.vue`: This is the main file it contains the imports of the style and logic of the component. Besides the imports it also contains the template(html) of the component.
 * `{Name}.js`: This is the javascript file that contains all component logic.
 * `{Name}.scss`: This is the SCSS file that contains all the styling of a component. Vue skeleton uses css modules so all the styling is scoped to the component.
-* `index.js`: This javascript file is in every component because of two reasons. The index.js makes your component imports shorter `import HomePage from 'page/HomePage'` instead of `import Homepage from 'page/HomePage/HomePage'`. This file also makes it easy to implement [vuex-connect](https://github.com/ktsn/vuex-connect) in your components. 
+* `index.js`: This javascript file is in every component for two reasons. 
+1) The index.js makes your component imports shorter `import HomePage from 'page/HomePage'` instead of `import Homepage from 'page/HomePage/HomePage'`.
+2) This makes it easy to implement [vuex-connect](https://github.com/ktsn/vuex-connect) in your components. 
 
 ## Vuex store modules
 
-It's a best practise to split your data in namespaced modules in vuex.
-The store seng-generator templates make working with modules easy 
-because the store module already contain statics for the namespace and the mutation types.
+It's a best practice to split your data in namespaced modules in [vuex](https://github.com/vuejs/vuex).
+The store seng-generator templates makes it easy to work with modules as the store templates already contain statics for the namespace and the mutation types.
 
-Example how to use a module with it's statics and how to use them in a component:
+Example of using statics in modules and components:
 
 `store/module/user.js`:
 ```javascript
@@ -216,7 +217,7 @@ export default {
 
 Vue skeleton contains a little plugin that makes development faster and easier.
 
-The VueExposePlugin exposes code(enums, functions, classes etc.) in vue components. 
+The VueExposePlugin exposes code(enums, functions, classes etc.) in Vue components. 
 
 By default it's impossible to use imported code in the templates of components. 
 The VueExposePlugin provides a workaround.
@@ -238,7 +239,7 @@ The VueExposePlugin is registered in the `startUp.js`. By default it exposes pag
 
 ## Dependency Injection
 
-Some instances of classes need to accessed in multiple places across an application. Using singletons to fix this problem is not a great solution, because it prevents creating multiple instances of the same class. Vue skeleton has a simple solution to fix this problem. Instances are registered with a name in the injector. With that same name it's also possible to get the instance from the injector. Before Vue is initialized the `setupInjects` function is called from the `bootstrap.js` where injects can be setup. This makes sure that the inject is there when it's needed.
+Some instances of classes need to accessed in multiple places across an application. Using singletons to fix this problem is not a great solution, because it prevents creating multiple instances of the same class. Vue skeleton has a simple solution to fix this problem. Instances are registered with a name in the injector. Using the registered name makes it possible to get the instance from the injector. Before Vue is initialized the `setupInjects` function is called from the `bootstrap.js` where injects can be setup. This makes sure that the inject is available before the app/website is initialized.
 
 Example:
 ```javascript
