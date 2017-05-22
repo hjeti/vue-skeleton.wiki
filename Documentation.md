@@ -439,7 +439,7 @@ url if localized routing is enabled.
 
 `localeConfig.js` contains the config of the i18n manager. 
 
-The locales are loaded by the localeLoader (`util/localeLoader`). The i18n-manager uses the localeLoader as a proxy to load the locales. Change the localeLoader if a custom load implementation is required.
+The locales are loaded by the localeLoader (`util/localeLoader.js`). The i18n-manager uses the localeLoader as a proxy to load the locales. Change the localeLoader if a custom load implementation is required.
 
 Check the [i18nManager  documentation](https://matteogabriele.gitbooks.io/vue-i18n-manager/content/) for usage within Vue components.
 
