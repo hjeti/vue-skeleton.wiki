@@ -437,8 +437,9 @@ localization is used:
 The value of the locales can be an object that i18n-manager accepts or a string. A string value (eg. `en-gb`) in the config has to match the JSON filename and will also be present in the
 url if localized routing is enabled.
 
-`localeConfig.js` manages the config of the i18n manager. It also contains the proxy that is responsible for loading the locale JSON files.
-Change the proxy if a custom implementation is required.
+`localeConfig.js` contains the config of the i18n manager. 
+
+The locales are loaded by the localeLoader (`util/localeLoader`). The i18n-manager uses the localeLoader as a proxy to load the locales. Change the localeLoader if a custom load implementation is required.
 
 Check the [i18nManager  documentation](https://matteogabriele.gitbooks.io/vue-i18n-manager/content/) for usage within Vue components.
 
