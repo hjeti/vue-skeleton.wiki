@@ -395,8 +395,8 @@ const video = `${this.$staticRoot}intro.mp4`;
 
 **Within a .vue template**
 ```javascript
-<img :src="`${this.$versionRoot}image/example.jpg`" />
-<img :src="`${this.$staticRoot}example.jpg`" />
+<img :src="`${$versionRoot}image/example.jpg`" />
+<img :src="`${$staticRoot}example.jpg`" />
 ```
 
 Reference the [configuration chapter](#configuration) for more information.
