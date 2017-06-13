@@ -66,7 +66,7 @@ configuration which is used to scaffold components, pages and store modules.
 Global installation of [seng-generator](https://github.com/mediamonks/seng-generator) is mandatory.
 To install it globally run the following command:
 
-```npm install seng-generator -g```
+```npm i seng-generator -g```
 
 After installation the following scaffolding commands are available:
 * component (```sg component <name>```) : Creates a component
