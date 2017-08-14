@@ -309,11 +309,11 @@ Read the [Gateway API spec](https://github.com/mediamonks/documents/blob/master/
 
 ## Using SVGs
 
-It is super easy to use SVGs in Vue skeleton.
+Webpack automatically parses and optimizes SVGs using SVGo. Vue skeleton comes with predefined SVGo settings which can be found in `build/webpack.base.conf.js`.
 
-* Add SVGs to the following folder ```asset/svg```
-* Run ```yarn svg``` to optimize SVGs and copy them to the ```src/asset/svg``` folder
-* Use them in the Icon component ```<Icon name="check" class="icon-check" />```
+Implementing a icon can be done using the Icon component. The SVG file is referenced using the name property of the Icon component. The value of this property is the SVG filename without the SVG file extension.
+
+```<Icon name="zoom-in" class="icon-check" />```
 
 The Icon component is globally registered in Vue allowing it to be used directly without importing and registering
 within Vue components.
