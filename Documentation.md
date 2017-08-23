@@ -55,7 +55,6 @@ After cloning run ```yarn``` in the project root to get started.
 * ```yarn preview```: Preview the latest build in the browser
 * ```yarn eslint```: Runs eslint
 * ```yarn tslint```: Runs tslint
-* ```yarn svg```: Process and optimize SVGs for use with the Icon component
 * ```yarn analyze```: Analyze webpack bundle after a build using [Webpack Bundle Analyzer](https://github.com/th0r/webpack-bundle-analyzer)
 
 ## Seng generator templates
