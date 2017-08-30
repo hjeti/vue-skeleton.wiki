@@ -52,7 +52,7 @@ After cloning run ```yarn``` in the project root to get started.
 * ```yarn dev```: Starts the development server
 * ```yarn dev-dhr```: Starts the development server without hot reloading
 * ```yarn build```: Creates a build. To override the publicPath use:
-    `yarn build -- --publicPath=/v/vue-skeleton/`
+              `yarn build -- --publicPath=/v/vue-skeleton/`
 * ```yarn preview```: Preview the latest build in the browser
 * ```yarn eslint```: Runs eslint
 * ```yarn tslint```: Runs tslint
