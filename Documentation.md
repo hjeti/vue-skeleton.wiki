@@ -108,7 +108,7 @@ Seng-config environments can extend each other for easy configuration.
 
 All the app configuration related files are stored in `src/config`:
 
-* `config.js`: Contains the config and the environment logic. The environment is set based on the host.
+* `config.js`: Contains the config and the environment logic. The environment is set based on the host. This configuration already has some common configuration set like: API path, locale path, default locale.
 * `configManager`: Is available using Dependency Injection reference `data/Injectables.js`.Check the [documentation](https://rawgit.com/MediaMonks/seng-config/master/doc/typedoc/classes/_lib_configmanager_.configmanager.html) for all available methods.
 * `localeConfig.js`: Contains the locale config.
 
