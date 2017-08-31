@@ -95,9 +95,10 @@ The project config is located in the `config` folder. The project config contain
 like the environment variables, location of the index file and the version path. If the site is running in a
 subfolder on the server it's possible to change the publicpath to avoid problems.
 
-This file contains some other non webpack related settings. The settings make it possible to enable or disable eslint
- and tslint loader, configururation of prepush tasks
-and the option to enable https during development.
+This file contains some other non webpack related settings. These additional settings are:
+* enable/disable eslint and tslint loader
+* configuration of prepush tasks
+* enable/disable https during development
 
 #### Site configuration
 
