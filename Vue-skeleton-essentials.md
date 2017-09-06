@@ -1,4 +1,3 @@
-Vue skeleton essentials additions are proven to work great with Vue Skeleton.
+> Vue skeleton essentials additions are proven to work great with Vue Skeleton.
 
-## [Vue transition component](https://github.com/larsvanbraam/vue-transition-component)
-Transition components like a boss using the [vue-transition-component](https://github.com/larsvanbraam/vue-transition-component).
+* [Vue transition component](https://www.npmjs.com/package/vue-transition-component) <sup>[github](https://github.com/larsvanbraam/vue-transition-component)</sup> - Transition components like a boss using the vue-transition-component. 
