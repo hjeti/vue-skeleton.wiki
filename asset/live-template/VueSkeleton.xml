@@ -1,0 +1,12 @@
+<templateSet group="VueSkeleton">
+  <template name="vsConfig" value="const configManager = getValue(CONFIG_MANAGER);" description="Get the config manager" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_SCRIPT" value="true" />
+    </context>
+  </template>
+  <template name="vsGateway" value="const gateway = getValue(GATEWAY);" description="Get the gateway" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_SCRIPT" value="true" />
+    </context>
+  </template>
+</templateSet>

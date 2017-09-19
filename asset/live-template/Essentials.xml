@@ -1,0 +1,120 @@
+<templateSet group="Essentials">
+  <template name="cl" value="console.log($END$);" description="console.log" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="JAVA_SCRIPT" value="true" />
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="class" value="export default class $CLASS$&#10;{&#10;&#9;constructor()&#10;&#9;{&#10;&#9;&#9;$END$&#10;&#9;}&#10;};&#10;" description="create class" toReformat="true" toShortenFQNames="true">
+    <variable name="CLASS" expression="fileNameWithoutExtension()" defaultValue="" alwaysStopAt="false" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="cm" value="console.log('$CLASS$::$FUNCTION$'$END$);" description="console.log method" toReformat="false" toShortenFQNames="true">
+    <variable name="CLASS" expression="jsClassName()" defaultValue="" alwaysStopAt="true" />
+    <variable name="FUNCTION" expression="jsMethodName()" defaultValue="" alwaysStopAt="false" />
+    <context>
+      <option name="JAVA_SCRIPT" value="true" />
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="pm" value="/**&#10; * @private&#10; * @method $FUNCTION$&#10; */&#10;private $FUNCTION$($PARAMS$):void {&#10;&#9;$END$&#10;}" description="Private method" toReformat="false" toShortenFQNames="true">
+    <variable name="FUNCTION" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="pum" value="/**&#10; * @public&#10; * @method $FUNCTION$&#10; */&#10;public $FUNCTION$($PARAMS$):void {&#10;&#9;$END$&#10;}" description="Public method" toReformat="false" toShortenFQNames="true">
+    <variable name="FUNCTION" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="prm" value="/**&#10; * @protected&#10; * @method $FUNCTION$&#10; */&#10;protected $FUNCTION$($PARAMS$):void {&#10;&#9;$END$&#10;}" description="Protected method" toReformat="false" toShortenFQNames="true">
+    <variable name="FUNCTION" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="ce" value="console.error($END$);" description="console.error" toReformat="false" toShortenFQNames="true" />
+  <template name="ci" value="console.info($END$);" description="console.info" toReformat="false" toShortenFQNames="true" />
+  <template name="cw" value="console.warn($END$);" description="console.warn" toReformat="false" toShortenFQNames="true" />
+  <template name="enum" value="enum $ENUM$ {&#10;&#9;$END$&#10;}&#10;&#10;export default $ENUM$;&#10;" description="create enum" toReformat="false" toShortenFQNames="true">
+    <variable name="ENUM" expression="fileNameWithoutExtension()" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="qsa" value="$DOMREF$.querySelectorAll('$QUERY$')$END$" description="QuerySelectorAll" toReformat="false" toShortenFQNames="true">
+    <variable name="DOMREF" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="QUERY" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="qs" value="$DOMREF$.querySelector('$QUERY$')$END$" description="QuerySelector" toReformat="false" toShortenFQNames="true">
+    <variable name="DOMREF" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="QUERY" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="for" value="for(let i:number = 0; i &lt; $ARRAY$.length; i++) {&#10;&#9;$END$&#10;}" description="for loop" toReformat="false" toShortenFQNames="true">
+    <variable name="ARRAY" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_SCRIPT" value="true" />
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="fn" value="/**&#10; * @private&#10; * @method $FUNCTION$&#10; */&#10;private $FUNCTION$($PARAMS$):void {&#10;&#9;$END$&#10;}" description="private function" toReformat="false" toShortenFQNames="true">
+    <variable name="FUNCTION" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="pfn" value="/**&#10; * @public&#10; * @method $FUNCTION$&#10; */&#10;public $FUNCTION$($PARAMS$):void {&#10;&#9;$END$&#10;}" description="public function" toReformat="false" toShortenFQNames="true">
+    <variable name="FUNCTION" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="prfn" value="/**&#10; * @protected&#10; * @method $FUNCTION$&#10; */&#10;protected $FUNCTION$($PARAMS$):void {&#10;&#9;$END$&#10;}" description="protected function" toReformat="false" toShortenFQNames="true">
+    <variable name="FUNCTION" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="method" value="$ACCESS$ $NAME$($PARAMETERS$)$RETURN$ {&#10;  $END$&#10;}" description="creates a method" toReformat="true" toShortenFQNames="true">
+    <variable name="ACCESS" expression="enum(&quot;public&quot;, &quot;private&quot;, &quot;protected&quot;)" defaultValue="&quot;public&quot;" alwaysStopAt="true" />
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="PARAMETERS" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="RETURN" expression="enum(&quot;&quot;, &quot;:void&quot;, &quot;:number&quot;, &quot;:string&quot;, &quot;:boolean&quot;)" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
+  <template name="after" value="&amp;:after {&#10;    content: '';&#10;    $END$&#10;}" description="Add a after element" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="CSS" value="true" />
+    </context>
+  </template>
+  <template name="before" value="&amp;:before {&#10;    content: '';&#10;    $END$&#10;}" description="Add a before element" toReformat="false" toShortenFQNames="true">
+    <context>
+      <option name="CSS" value="true" />
+    </context>
+  </template>
+  <template name="qsaa" value="Array.from($DOMREF$.querySelectorAll('$QUERY$'))$END$" description="QuerySelectorAll to Array" toReformat="false" toShortenFQNames="true">
+    <variable name="DOMREF" expression="" defaultValue="" alwaysStopAt="true" />
+    <variable name="QUERY" expression="" defaultValue="" alwaysStopAt="true" />
+    <context>
+      <option name="JAVA_SCRIPT" value="true" />
+    </context>
+  </template>
+</templateSet>

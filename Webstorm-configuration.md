@@ -72,3 +72,59 @@ It can happen that webpack doesn't compiles or automatically updates/refreshes t
 2. In the settings menu go to Appearance & Behavior > System Settings
 3. Disable 'Use "safe write" (save changes to a temporary file first)'
 4. Close the settings window by clicking 'Apply' and then 'OK'
+
+## Live templates
+[Live templates](https://www.jetbrains.com/help/webstorm/live-templates.html) are awesome and could save you a lot of time! There are a few sets available for download!
+
+1. Download the live template configuration files
+	1. [Essentials.xml](https://raw.githubusercontent.com/wiki/hjeti/vue-skeleton/asset/live-template/Essentials.xml?v=1)
+	2. [VueEssentials.xml](https://raw.githubusercontent.com/wiki/hjeti/vue-skeleton/asset/live-template/VueEssentials.xml?v=1)
+	3. [VueSkeleton.xml](https://raw.githubusercontent.com/wiki/hjeti/vue-skeleton/asset/live-template/VueSkeleton.xml?v=1)
+2. Paste the xml files in the template directory
+	- OSX: `users/{user}/Library/Preferences/{WebStormVersion}/templates/` 
+	- Windows: `{user}/.{WebStormVersion}/config/templates/`
+3. Restart WebStorm and the new templates should be active
+
+*Note: if templates are not active after restart, go to Settings > Editor > Live Templates and enable the new template groups*
+
+### Essential shortcuts
+
+| Shortcut | Description               |
+|----------|---------------------------|
+| `ce`     | Console.error             |
+| `ci`     | Console.info              |
+| `cl`     | Console.log               |
+| `class`  | Create a class            |
+| `cm`     | Console.log method        |
+| `cw`     | Console.warn              |
+| `enum`   | Create enum               |
+| `fn`     | Private function          |
+| `for`    | For loop                  |
+| `method` | Create a method           |
+| `pfn`    | Create a public function  |
+| `pm`     | Private method            |
+| `prfn`   | Protected function        |
+| `prm`    | Protected method          |
+| `pum`    | Public method             |
+| `qsa`    | QuerySelectorAll          |
+| `qs`     | QuerySelector             |
+| `qsaa`   | QuerySelectorAll to Array |
+
+### Vue essential shortcuts
+
+| Shortcut | Description                                    |
+|----------|------------------------------------------------|
+| `vco`    | Create the computed object for a Vue component |
+| `vdo`    | Create the data object for a Vue component     |
+| `vmo`    | Create the methods object for a Vue component  |
+| `vpo`    | Create the props object for a Vue component    |
+| `vwo`    | Create the watch object for a Vue component    |
+| `:c`     | Add a scoped class reference                   |
+| `:l`     | Add a localized attribute                      |
+
+### Vue skeleton shortcuts
+
+| Shortcut    | Description            |
+|-------------|------------------------|
+| `vsConfig`  | Get the config manager |
+| `vsGateway` | Get the gateway        |
