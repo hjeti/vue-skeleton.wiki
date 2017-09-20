@@ -84,6 +84,12 @@
       <option name="TypeScript" value="true" />
     </context>
   </template>
+  <template name="interface" value="interface $INTERFACE$ {&#10;&#9;$END$&#10;}&#10;&#10;export default $INTERFACE$;&#10;&#10;" description="create interface" toReformat="false" toShortenFQNames="true">
+    <variable name="INTERFACE" expression="fileNameWithoutExtension()" defaultValue="" alwaysStopAt="false" />
+    <context>
+      <option name="TypeScript" value="true" />
+    </context>
+  </template>
   <template name="prfn" value="/**&#10; * @protected&#10; * @method $FUNCTION$&#10; */&#10;protected $FUNCTION$($PARAMS$):void {&#10;&#9;$END$&#10;}" description="protected function" toReformat="false" toShortenFQNames="true">
     <variable name="FUNCTION" expression="" defaultValue="" alwaysStopAt="true" />
     <variable name="PARAMS" expression="" defaultValue="" alwaysStopAt="true" />

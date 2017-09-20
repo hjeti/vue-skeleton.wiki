@@ -89,26 +89,27 @@ It can happen that webpack doesn't compiles or automatically updates/refreshes t
 
 ### Essential shortcuts
 
-| Shortcut | Description               |
-|----------|---------------------------|
-| `ce`     | Console.error             |
-| `ci`     | Console.info              |
-| `cl`     | Console.log               |
-| `class`  | Create a class            |
-| `cm`     | Console.log method        |
-| `cw`     | Console.warn              |
-| `enum`   | Create enum               |
-| `fn`     | Private function          |
-| `for`    | For loop                  |
-| `method` | Create a method           |
-| `pfn`    | Create a public function  |
-| `pm`     | Private method            |
-| `prfn`   | Protected function        |
-| `prm`    | Protected method          |
-| `pum`    | Public method             |
-| `qsa`    | QuerySelectorAll          |
-| `qs`     | QuerySelector             |
-| `qsaa`   | QuerySelectorAll to Array |
+| Shortcut    | Description               |
+|-------------|---------------------------|
+| `ce`        | Console.error             |
+| `ci`        | Console.info              |
+| `cl`        | Console.log               |
+| `class`     | Create a class            |
+| `interface` | Create a interface        |
+| `cm`        | Console.log method        |
+| `cw`        | Console.warn              |
+| `enum`      | Create enum               |
+| `fn`        | Private function          |
+| `for`       | For loop                  |
+| `method`    | Create a method           |
+| `pfn`       | Create a public function  |
+| `pm`        | Private method            |
+| `prfn`      | Protected function        |
+| `prm`       | Protected method          |
+| `pum`       | Public method             |
+| `qsa`       | QuerySelectorAll          |
+| `qs`        | QuerySelector             |
+| `qsaa`      | QuerySelectorAll to Array |
 
 ### Vue essential shortcuts
 
