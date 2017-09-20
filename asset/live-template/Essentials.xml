@@ -5,7 +5,7 @@
       <option name="TypeScript" value="true" />
     </context>
   </template>
-  <template name="class" value="export default class $CLASS$&#10;{&#10;&#9;constructor()&#10;&#9;{&#10;&#9;&#9;$END$&#10;&#9;}&#10;};&#10;" description="create class" toReformat="true" toShortenFQNames="true">
+  <template name="class" value="export default class $CLASS$&#10;{&#10;&#9;constructor()&#10;&#9;{&#10;&#9;&#9;$END$&#10;&#9;}&#10;}&#10;" description="create class" toReformat="true" toShortenFQNames="true">
     <variable name="CLASS" expression="fileNameWithoutExtension()" defaultValue="" alwaysStopAt="false" />
     <context>
       <option name="TypeScript" value="true" />
