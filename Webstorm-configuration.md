@@ -22,8 +22,8 @@ Enabling linting errors/warnings in Webstorm
 8. Navigate to the root of the project and select the `.tslintrc.js` file. **NOTE:** When you are on a mac and you don't see the file you have to press `Cmd + Shift + .` to toggle hidden files. Sometimes you have to navigate back to the parent folder before seeing hidden files.
 9. Close the settings window by clicking 'Apply' and then 'OK'
 
-## StyleLint
-Enabling Stylelint in Webstorm.
+## Stylelint
+Enabling [Stylelint](https://stylelint.io) in Webstorm.
 
 1. In Webstorm go to File > Settings
 2. In the settings menu go to Languages & Frameworks > Stylesheets > Stylelint
