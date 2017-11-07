@@ -97,7 +97,7 @@ like the environment variables, location of the index file and the version path.
 subfolder on the server it's possible to change the publicpath to avoid problems.
 
 This file contains some other non webpack related settings. These additional settings are:
-* enable/disable eslint and tslint loader
+* enable/disable eslint, tslint and stylelint
 * configuration of prepush tasks
 * enable/disable https during development
 
@@ -465,6 +465,7 @@ pushing add them in `bin/prePush.js` file.
 Standard pre-push tasks enabled
 - esLintCheck
 - tsLintCheck
+- styleLintCheck
 
 Disabling or enabling task can be done in `config/index.js` by changing the `prePush` property contents.
 Removing the `prePush` property or emptying the array will disable pre-push hooks.
