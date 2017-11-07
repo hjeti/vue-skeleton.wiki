@@ -27,7 +27,7 @@ Enabling linting errors/warnings in Webstorm
 
 1. In Webstorm go to File > Settings
 2. In the settings menu go to Languages & Frameworks > Stylesheets > Stylelint
-3. Tick enable and make sure the Node interpreter and Stylelint paths are resolved correctly.
+3. Tick the enable checkbox and make sure the Node interpreter and Stylelint paths are resolved correctly.
 
 ## Code Style
 JavaScript and TypeScript Linting is based on the Airbnb code style. Use the predefined code style to quickly format code that complies with the linting standards.
