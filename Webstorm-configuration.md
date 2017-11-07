@@ -23,7 +23,7 @@ Enabling linting errors/warnings in Webstorm
 9. Close the settings window by clicking 'Apply' and then 'OK'
 
 ## Stylelint
-Enabling [Stylelint](https://stylelint.io) in Webstorm.
+Enabling linting errors/warnings in Webstorm
 
 1. In Webstorm go to File > Settings
 2. In the settings menu go to Languages & Frameworks > Stylesheets > Stylelint
