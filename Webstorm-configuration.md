@@ -22,18 +22,12 @@ Enabling linting errors/warnings in Webstorm
 8. Navigate to the root of the project and select the `.tslintrc.js` file. **NOTE:** When you are on a mac and you don't see the file you have to press `Cmd + Shift + .` to toggle hidden files. Sometimes you have to navigate back to the parent folder before seeing hidden files.
 9. Close the settings window by clicking 'Apply' and then 'OK'
 
-## SCSSLint
-Enabling SCSSLint in Webstorm.
+## StyleLint
+Enabling Stylelint in Webstorm.
 
-1. Install [scss-lint](https://github.com/brigade/scss-lint#installation) (You might need to install ruby and [rubygem](https://rubygems.org/pages/download) first)
-2. Download and install the [plugin](https://plugins.jetbrains.com/plugin/7530-scss-lint)
-3. In Webstorm go to File > Settings
-4. In the settings menu go to Other Settings > SCSS Lint
-5. Check Enable
-6. Browse to the SCSS Lint executable by clicking the '...' Button
-7. Navigate to the bin folder of your ruby installation en select `scss-lint.bat`
-8. Enable 'Let scss-lint search for config in current directory or user home'
-11. Close the settings window by clicking 'Apply' and then 'OK'
+1. In Webstorm go to File > Settings
+2. In the settings menu go to Languages & Frameworks > Stylesheets > Stylelint
+3. Tick enable and make sure the Node interpreter and Stylelint paths are resolved correctly.
 
 ## Code Style
 JavaScript and TypeScript Linting is based on the Airbnb code style. Use the predefined code style to quickly format code that complies with the linting standards.
