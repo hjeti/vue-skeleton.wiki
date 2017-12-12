@@ -108,7 +108,7 @@ There are 3 configurations in Vue skeleton.
 
 #### Webpack configuration
 
-The webpack configuration is located in the `build` folder. It consists of a base (`webpack.base.conf.js`) that
+The webpack configuration is located in the `build-tools/config/webpack` folder. It consists of a base (`webpack.base.conf.js`) that
 contains all the configuration that is shared between
 development (`webpack.dev.conf.js`) and production (`webpack.prod.conf.js`). To avoid config duplication there is a `webpackHelpers`
 file with some helpers that return the right config context for development and production. Webpack is completely
@@ -116,19 +116,21 @@ configured out of the box. But there is always room for customization.
 
 #### Project configuration
 
-The project config is located in the `config` folder. The project config contains variables that are used by webpack
+The project config is located in the `build-tools/config/index.js` folder. The project config contains variables that are used by webpack
 like the environment variables, location of the index file and the version path. If the site is running in a
 subfolder on the server it's possible to change the publicpath to avoid problems.
 
 This file contains some other non webpack related settings. These additional settings are:
-* enable/disable eslint, tslint and stylelint
-* configuration of prepush tasks
+* generate favicons and other icons
+* enable image optimization
+* proxy configuration
+* configuration of lint-staged tasks
 * enable/disable https during development
 
 #### Site configuration
 
 In development there needs to be a place to store urls of APIs like the facebook app id etc. Vue skeleton uses
-seng-config because it has straightforward API and comes packed with a lot of features.
+seng-config because it has a straightforward API and comes packed with a lot of features.
 It has support for properties, urls and variables and environments. The latter is very important because most of the config is environment based.
 Seng-config environments can extend each other for easy configuration.
 
