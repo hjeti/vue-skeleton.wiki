@@ -56,6 +56,7 @@ After cloning run ```yarn``` in the project root to get started.
 * ```yarn lint:ts```: Runs tslint
 * ```yarn lint:scss```: Runs stylelint
 * ```yarn analyze```: Analyze webpack bundle after a build using [Webpack Bundle Analyzer](https://github.com/th0r/webpack-bundle-analyzer)
+* ```yarn prettify```: Runs [Prettier](https://prettier.io/)
 
 ## Seng generator templates
 
@@ -69,11 +70,35 @@ To install it globally run the following command:
 
 After installation the following scaffolding commands are available:
 * component (```sg component <name>```) : Creates a component
-* connected-component (```sg connected-component <name>```): Creates a component with vuex-connect integrated
+
+Optional variables: 
+
+1. `props`: List of props
+2. `components`: List of components
+3. `connected`: Do you want to use veux-connect?
+4. `lifecycle`: Do you want to add empty lifecycle methods?
+
 * page (```sg page <name>```): Creates a page
-* connected-page (```sg connected-page <name>```): Creates a page with vuex-connect integrated
+
+Optional variables: 
+
+1. `props`: List of props
+2. `components`: List of components
+3. `connected`: Do you want to use veux-connect?
+4. `lifecycle`: Do you want to add empty lifecycle methods?
+
 * store (```sg store <name>```): Creates a store module
+
+Optional variables: 
+
+1. `mutations`: List of mutations in CONSTANT_CASE
+
 * complex-store (```sg complex-store <name>```): Creates a complex store module
+
+Optional variables: 
+
+1. `mutations`: List of mutations in CONSTANT_CASE
+
 
 Check the [seng-generator](https://github.com/mediamonks/seng-generator) [documentation](https://github.com/mediamonks/seng-generator) for detailed information about modifying or adding templates.
 
