@@ -498,7 +498,7 @@ lintStaged: {
   stylelintEnabled: true,
 },
 ```
-**Note: Only disable linting for a valid reason. **
+**Note: Only disable linting for a valid reason.**
 
 ## Code splitting
 
@@ -543,7 +543,7 @@ The public path needs to be set in the index.html before the other js files are 
 ```
 var webpackPublicPath = '/v/vue-skeleton/';
 ```  
-**Note: If the public path is updated in the index.html the paths to the css and js also needs to be prepended with the same public path. **
+**Note: If the public path is updated in the index.html the paths to the css and js also needs to be prepended with the same public path.**
 
 
 
