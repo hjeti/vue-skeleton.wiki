@@ -29,6 +29,7 @@
 22. [Pre-push hooks](#pre-push-hooks)
 23. [Code splitting](#code-splitting)
 24. [Setting up a (api)proxy](#setting-up-a-apiproxy)
+25. [Runtime public path](#runtime-public-path)
 
 ## Prerequisite
 - [Node 8.x.x](https://nodejs.org/en/download/) or higher
@@ -532,5 +533,17 @@ proxyTable: {'/api': {target: 'https://localhost/project', changeOrigin: true}},
 When a call is made to `/api` it will be proxied to `https://localhost/project/api`. The source url (`/api` in this case) has to exist on the target, because the source url will be added to the target when a call is made.
 
 [More info and configuration options](https://github.com/chimurai/http-proxy-middleware)
+
+## Runtime public path
+
+It's possible to set the public path during runtime. This is handy if a build needs to run on multiple servers with different public paths.
+
+The public path needs to be set in the index.html before the other js files are loaded. 
+
+```
+var webpackPublicPath = '/v/vue-skeleton/';
+```  
+**Note: If the public path is updated in the index.html the paths to the css and js also needs to be prepended with the same public path. **
+
 
 
