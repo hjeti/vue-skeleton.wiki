@@ -31,7 +31,7 @@
 24. [Setting up a (api)proxy](#setting-up-a-apiproxy)
 
 ## Prerequisite
-- [Node 6.x.x](https://nodejs.org/en/download/) or higher
+- [Node 8.x.x](https://nodejs.org/en/download/) or higher
 - [NPM 3.x.x](https://nodejs.org/en/download/) or higher
 - [Yarn 0.2x.x](https://yarnpkg.com/en/docs/install) or higher
 
@@ -51,11 +51,11 @@ After cloning run ```yarn``` in the project root to get started.
 
 * ```yarn dev```: Starts the development server
 * ```yarn dev-dhr```: Starts the development server without hot reloading
-* ```yarn build```: Creates a build. To override the publicPath use: `yarn build -- --publicPath=/v/vue-skeleton/`
+* ```yarn build```: Creates a build. To override the publicPath use: `yarn build -- --publicPath=/v/vue-skeleton/`. To override the version use: `yarn build -- --versionNumber=v1`
 * ```yarn preview```: Preview the latest build in the browser
-* ```yarn eslint```: Runs eslint
-* ```yarn tslint```: Runs tslint
-* ```yarn stylelint```: Runs stylelint
+* ```yarn lint:js```: Runs eslint
+* ```yarn lint:ts```: Runs tslint
+* ```yarn lint:scss```: Runs stylelint
 * ```yarn analyze```: Analyze webpack bundle after a build using [Webpack Bundle Analyzer](https://github.com/th0r/webpack-bundle-analyzer)
 
 ## Seng generator templates
