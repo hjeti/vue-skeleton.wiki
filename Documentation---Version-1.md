@@ -116,7 +116,7 @@ configured out of the box. But there is always room for customization.
 
 #### Project configuration
 
-The project config is located in the `build-tools/config/index.js` folder. The project config contains variables that are used by webpack
+The project config is located in the `build-tools/config` folder. The project config contains variables that are used by webpack
 like the environment variables, location of the index file and the version path. If the site is running in a
 subfolder on the server it's possible to change the publicpath to avoid problems.
 
@@ -188,22 +188,23 @@ export const SET_FIRST_NAME = 'setFirstName';
 export const SET_LAST_NAME = 'setLastName';
 
 export default {
-	namespaced: true,
-	state: {
-		firstName: '',
-		lastName: '',
-	},
-	getters: {
-		fullName: state => `${state.firstName} ${state.lastName}`,
-	},
-	mutations: {
-		[SET_FIRST_NAME]: (state, payload) => {
-			state.firstName = payload;
-		},
-		[SET_LAST_NAME]: (state, payload) => {
-			state.lastName = payload;
-		},
-	},
+  namespaced: true,
+  state: {
+    firstName: '',
+    lastName: '',
+  },
+  getters: {
+    fullName: state => `${state.firstName} ${state.lastName}`,
+  },
+  mutations: {
+    [SET_FIRST_NAME]: (state, payload) => {
+      state.firstName = payload;
+    },
+    [SET_LAST_NAME]: (state, payload) => {
+      state.lastName = payload;
+    },
+  },
+  actions: {},
 };
 ```
 
@@ -217,8 +218,8 @@ export const UserNamespace = 'user';
 
 // The mutation types for use in the component
 export const UserMutationTypes = {
-	SET_FIRST_NAME: `${UserNamespace}/${SET_FIRST_NAME}`,
-	SET_LAST_NAME: `${UserNamespace}/${SET_LAST_NAME}`,
+  SET_FIRST_NAME: `${UserNamespace}/${SET_FIRST_NAME}`,
+  SET_LAST_NAME: `${UserNamespace}/${SET_LAST_NAME}`,
 };
 
 export default user;
@@ -230,19 +231,19 @@ import { mapState, mapMutations } from 'vuex';
 import { UserNamespace, UserMutationTypes } from 'store/module/user';
 
 export default {
-	name: 'HomePage',
-	computed: {
-		...mapState(UserNamespace, [
-			'firstName',
-			'lastName',
-		]),
-	},
-	methods: {
-		...mapMutations({
-			setFirstName: UserMutationTypes.SET_FIRST_NAME,
-			setLastName: UserMutationTypes.SET_LAST_NAME,
-		}),
-	},
+  name: 'HomePage',
+  computed: {
+    ...mapState(UserNamespace, [
+      'firstName',
+      'lastName',
+     ]),
+  },
+  methods: {
+    ...mapMutations({
+      setFirstName: UserMutationTypes.SET_FIRST_NAME,
+      setLastName: UserMutationTypes.SET_LAST_NAME,
+    }),
+  },
 };
 ```
 
@@ -283,10 +284,10 @@ import ConfigManager from 'seng-config';
 import { setValue } from './injector';
 
 const setupInjects = () => {
-	const configManager = new ConfigManager();
-	configManager.init(config.config, config.environment);
+  const configManager = new ConfigManager();
+  configManager.init(config.config, config.environment);
 
-	setValue(CONFIG_MANAGER, configManager);
+  setValue(CONFIG_MANAGER, configManager);
 };
 
 // somewhere else in the application
@@ -484,17 +485,19 @@ Examples of startup tasks:
 - Registering/Initialisation of Vue plugins
 - Requesting async initialisation data
 
-## Pre-push hooks
-Before pushing to a repository it's possible to run tasks to abort a push. If an another task needs to run before
-pushing add them in `bin/prePush.js` file.
+## Lint staged
+Before every commit lint-staged runs to format the staged code with prettier and lints (eslint, tslint, stylelint) it. If lint-staged finds an error the commit will abort. This makes sure that the code in the repository is correctly formatted and lint error free.
 
-Standard pre-push tasks enabled
-- esLintCheck
-- tsLintCheck
-- styleLintCheck
+It is possible to disable the linting of lint-staged in the config (`build-tools/config/index.js`). 
 
-Disabling or enabling task can be done in `config/index.js` by changing the `prePush` property contents.
-Removing the `prePush` property or emptying the array will disable pre-push hooks.
+```js
+lintStaged: {
+  eslintEnabled: true,
+  tslintEnabled: true,
+  stylelintEnabled: true,
+},
+```
+**Note: Only disable linting for a valid reason. **
 
 ## Code splitting
 
