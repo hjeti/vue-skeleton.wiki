@@ -29,9 +29,10 @@
 22. [Pre-push hooks](#pre-push-hooks)
 23. [Code splitting](#code-splitting)
 24. [Setting up a (api)proxy](#setting-up-a-apiproxy)
+25. [Runtime public path](#runtime-public-path)
 
 ## Prerequisite
-- [Node 6.x.x](https://nodejs.org/en/download/) or higher
+- [Node 8.x.x](https://nodejs.org/en/download/) or higher
 - [NPM 3.x.x](https://nodejs.org/en/download/) or higher
 - [Yarn 0.2x.x](https://yarnpkg.com/en/docs/install) or higher
 
@@ -50,13 +51,13 @@ After cloning run ```yarn``` in the project root to get started.
 ## Yarn Commands
 
 * ```yarn dev```: Starts the development server
-* ```yarn dev-dhr```: Starts the development server without hot reloading
-* ```yarn build```: Creates a build. To override the publicPath use: `yarn build -- --publicPath=/v/vue-skeleton/`
+* ```yarn build```: Creates a build. To override the publicPath use: `yarn build -- --publicPath=/v/vue-skeleton/`. To override the version use: `yarn build -- --versionNumber=v1`
 * ```yarn preview```: Preview the latest build in the browser
-* ```yarn eslint```: Runs eslint
-* ```yarn tslint```: Runs tslint
-* ```yarn stylelint```: Runs stylelint
+* ```yarn lint:js```: Runs eslint
+* ```yarn lint:ts```: Runs tslint
+* ```yarn lint:scss```: Runs stylelint
 * ```yarn analyze```: Analyze webpack bundle after a build using [Webpack Bundle Analyzer](https://github.com/th0r/webpack-bundle-analyzer)
+* ```yarn prettify```: Runs [Prettier](https://prettier.io/)
 
 ## Seng generator templates
 
@@ -70,11 +71,35 @@ To install it globally run the following command:
 
 After installation the following scaffolding commands are available:
 * component (```sg component <name>```) : Creates a component
-* connected-component (```sg connected-component <name>```): Creates a component with vuex-connect integrated
+
+Optional variables: 
+
+1. `props`: List of props
+2. `components`: List of components
+3. `connected`: Do you want to use veux-connect?
+4. `lifecycle`: Do you want to add empty lifecycle methods?
+
 * page (```sg page <name>```): Creates a page
-* connected-page (```sg connected-page <name>```): Creates a page with vuex-connect integrated
+
+Optional variables: 
+
+1. `props`: List of props
+2. `components`: List of components
+3. `connected`: Do you want to use veux-connect?
+4. `lifecycle`: Do you want to add empty lifecycle methods?
+
 * store (```sg store <name>```): Creates a store module
+
+Optional variables: 
+
+1. `mutations`: List of mutations in CONSTANT_CASE
+
 * complex-store (```sg complex-store <name>```): Creates a complex store module
+
+Optional variables: 
+
+1. `mutations`: List of mutations in CONSTANT_CASE
+
 
 Check the [seng-generator](https://github.com/mediamonks/seng-generator) [documentation](https://github.com/mediamonks/seng-generator) for detailed information about modifying or adding templates.
 
@@ -84,7 +109,7 @@ There are 3 configurations in Vue skeleton.
 
 #### Webpack configuration
 
-The webpack configuration is located in the `build` folder. It consists of a base (`webpack.base.conf.js`) that
+The webpack configuration is located in the `build-tools/config/webpack` folder. It consists of a base (`webpack.base.conf.js`) that
 contains all the configuration that is shared between
 development (`webpack.dev.conf.js`) and production (`webpack.prod.conf.js`). To avoid config duplication there is a `webpackHelpers`
 file with some helpers that return the right config context for development and production. Webpack is completely
@@ -92,19 +117,21 @@ configured out of the box. But there is always room for customization.
 
 #### Project configuration
 
-The project config is located in the `config` folder. The project config contains variables that are used by webpack
+The project config is located in the `build-tools/config` folder. The project config contains variables that are used by webpack
 like the environment variables, location of the index file and the version path. If the site is running in a
 subfolder on the server it's possible to change the publicpath to avoid problems.
 
 This file contains some other non webpack related settings. These additional settings are:
-* enable/disable eslint, tslint and stylelint
-* configuration of prepush tasks
+* generate favicons and other icons
+* enable image optimization
+* proxy configuration
+* configuration of lint-staged tasks
 * enable/disable https during development
 
 #### Site configuration
 
 In development there needs to be a place to store urls of APIs like the facebook app id etc. Vue skeleton uses
-seng-config because it has straightforward API and comes packed with a lot of features.
+seng-config because it has a straightforward API and comes packed with a lot of features.
 It has support for properties, urls and variables and environments. The latter is very important because most of the config is environment based.
 Seng-config environments can extend each other for easy configuration.
 
@@ -162,22 +189,23 @@ export const SET_FIRST_NAME = 'setFirstName';
 export const SET_LAST_NAME = 'setLastName';
 
 export default {
-	namespaced: true,
-	state: {
-		firstName: '',
-		lastName: '',
-	},
-	getters: {
-		fullName: state => `${state.firstName} ${state.lastName}`,
-	},
-	mutations: {
-		[SET_FIRST_NAME]: (state, payload) => {
-			state.firstName = payload;
-		},
-		[SET_LAST_NAME]: (state, payload) => {
-			state.lastName = payload;
-		},
-	},
+  namespaced: true,
+  state: {
+    firstName: '',
+    lastName: '',
+  },
+  getters: {
+    fullName: state => `${state.firstName} ${state.lastName}`,
+  },
+  mutations: {
+    [SET_FIRST_NAME]: (state, payload) => {
+      state.firstName = payload;
+    },
+    [SET_LAST_NAME]: (state, payload) => {
+      state.lastName = payload;
+    },
+  },
+  actions: {},
 };
 ```
 
@@ -191,8 +219,8 @@ export const UserNamespace = 'user';
 
 // The mutation types for use in the component
 export const UserMutationTypes = {
-	SET_FIRST_NAME: `${UserNamespace}/${SET_FIRST_NAME}`,
-	SET_LAST_NAME: `${UserNamespace}/${SET_LAST_NAME}`,
+  SET_FIRST_NAME: `${UserNamespace}/${SET_FIRST_NAME}`,
+  SET_LAST_NAME: `${UserNamespace}/${SET_LAST_NAME}`,
 };
 
 export default user;
@@ -204,19 +232,19 @@ import { mapState, mapMutations } from 'vuex';
 import { UserNamespace, UserMutationTypes } from 'store/module/user';
 
 export default {
-	name: 'HomePage',
-	computed: {
-		...mapState(UserNamespace, [
-			'firstName',
-			'lastName',
-		]),
-	},
-	methods: {
-		...mapMutations({
-			setFirstName: UserMutationTypes.SET_FIRST_NAME,
-			setLastName: UserMutationTypes.SET_LAST_NAME,
-		}),
-	},
+  name: 'HomePage',
+  computed: {
+    ...mapState(UserNamespace, [
+      'firstName',
+      'lastName',
+     ]),
+  },
+  methods: {
+    ...mapMutations({
+      setFirstName: UserMutationTypes.SET_FIRST_NAME,
+      setLastName: UserMutationTypes.SET_LAST_NAME,
+    }),
+  },
 };
 ```
 
@@ -257,10 +285,10 @@ import ConfigManager from 'seng-config';
 import { setValue } from './injector';
 
 const setupInjects = () => {
-	const configManager = new ConfigManager();
-	configManager.init(config.config, config.environment);
+  const configManager = new ConfigManager();
+  configManager.init(config.config, config.environment);
 
-	setValue(CONFIG_MANAGER, configManager);
+  setValue(CONFIG_MANAGER, configManager);
 };
 
 // somewhere else in the application
@@ -458,17 +486,19 @@ Examples of startup tasks:
 - Registering/Initialisation of Vue plugins
 - Requesting async initialisation data
 
-## Pre-push hooks
-Before pushing to a repository it's possible to run tasks to abort a push. If an another task needs to run before
-pushing add them in `bin/prePush.js` file.
+## Lint staged
+Before every commit lint-staged runs to format the staged code with prettier and lints (eslint, tslint, stylelint) it. If lint-staged finds an error the commit will abort. This makes sure that the code in the repository is correctly formatted and lint error free.
 
-Standard pre-push tasks enabled
-- esLintCheck
-- tsLintCheck
-- styleLintCheck
+It is possible to disable the linting of lint-staged in the config (`build-tools/config/index.js`). 
 
-Disabling or enabling task can be done in `config/index.js` by changing the `prePush` property contents.
-Removing the `prePush` property or emptying the array will disable pre-push hooks.
+```js
+lintStaged: {
+  eslintEnabled: true,
+  tslintEnabled: true,
+  stylelintEnabled: true,
+},
+```
+**Note: Only disable linting for a valid reason.**
 
 ## Code splitting
 
@@ -503,5 +533,17 @@ proxyTable: {'/api': {target: 'https://localhost/project', changeOrigin: true}},
 When a call is made to `/api` it will be proxied to `https://localhost/project/api`. The source url (`/api` in this case) has to exist on the target, because the source url will be added to the target when a call is made.
 
 [More info and configuration options](https://github.com/chimurai/http-proxy-middleware)
+
+## Runtime public path
+
+It's possible to set the public path during runtime. This is handy if a build needs to run on multiple servers with different public paths.
+
+The public path needs to be set in the index.html before the other js files are loaded. 
+
+```
+var webpackPublicPath = '/v/vue-skeleton/';
+```  
+**Note: If the public path is updated in the index.html the paths to the css and js also needs to be prepended with the same public path.**
+
 
 
