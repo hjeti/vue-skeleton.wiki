@@ -27,6 +27,25 @@ Enabling linting errors/warnings in Webstorm
 2. In the settings menu go to Languages & Frameworks > Stylesheets > Stylelint
 3. Tick the enable checkbox and make sure the Node interpreter and Stylelint paths are resolved correctly.
 
+## Prettier
+Prettier is used for formatting the code. You can run `yarn prettify` to format all your code but a better solution is to add an external tool that only format the file you are working in. 
+
+1. In Webstorm go to File > Settings
+2. In the settings menu go to Tools > External Tools
+3. Click the '+' to add an external tool
+4. Fill in a name 'Prettify' for example
+5. In Tool Settings use the following settings:
+	- **Program**: C:\Users\<your user name>\AppData\Roaming\npm\prettier.cmd (This is only avialable when Prettier is installed globally. Use `npm install prettier -g` to install it globally)
+	- **Parameters**: --write --print-width 100 --tab-width 2 --single-quote --trailing-comma all $FilePathRelativeToProjectRoot$
+	- **Working directory**: $ProjectFileDir$
+6. Click OK
+7. In the settings menu go to Keymap
+8. In the tree structure navigate to External Tools > External Tools > <Name used in step 4>
+9. Right click the item and select Add Keyboard Shortcut
+10. Press the desired keyboard shortcut (Ctrl + Alt + P for example). If the shortcut is already in use remove it before assigning it to the prettify external tool. 
+11. Click OK
+11. Close the settings window by clicking 'Apply' and then 'OK'
+
 ## Trailing spaces
 
 ESlint/TSLint doesn't like trailing spaces and developers don't like to remove trailing spaces. Luckily Webstorm has a feature that can automatically remove trailing spaces on save. 
