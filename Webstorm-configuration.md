@@ -27,25 +27,6 @@ Enabling linting errors/warnings in Webstorm
 2. In the settings menu go to Languages & Frameworks > Stylesheets > Stylelint
 3. Tick the enable checkbox and make sure the Node interpreter and Stylelint paths are resolved correctly.
 
-## Code Style
-JavaScript and TypeScript Linting is based on the Airbnb code style. Use the predefined code style to quickly format code that complies with the linting standards.
-
-This code style is applied to:
-- JavaScript
-- TypeScript
-- JSON
-
-1. Download the file [Code Style - Vue Skeleton](https://github.com/hjeti/vue-skeleton/wiki/asset/configuration/Code_Style_-_Vue_Skeleton.xml)
-2. In Webstorm go to File > Settings
-3. In the settings window navigate to Editor > Code Style > JavaScript
-4. Click the cog wheel icon (on older Webstorm versions 'Manage')
-5. In the 'Code Style Schemes' window Click 'Import' and choose 'Intellij IDEA code style XML'
-6. Browse to the downloaded code style file (Code_Style_-_Vue_Skeleton.xml)
-7. Click 'OK' and close the 'Code Styles Schemes'
-8. Close the settings window by clicking 'Apply' and then 'OK'
-
-Existing code can now be easily formatted using `CTRL + ALT + L` on windows or `⌥ + ⌘ + L` on Mac.
-
 ## Trailing spaces
 
 ESlint/TSLint doesn't like trailing spaces and developers don't like to remove trailing spaces. Luckily Webstorm has a feature that can automatically remove trailing spaces on save. 
