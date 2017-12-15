@@ -17,10 +17,8 @@ Enabling linting errors/warnings in Webstorm
 3. Check Enable
 4. Browse the TSLint package by clicking the '...' Button
 5. Locate the current project root and go to node_modules > tslint
-6. Enable 'Configuration file'
-7. Browse to the configuration file by clicking the '...' Button
-8. Navigate to the root of the project and select the `.tslintrc.js` file. **NOTE:** When you are on a mac and you don't see the file you have to press `Cmd + Shift + .` to toggle hidden files. Sometimes you have to navigate back to the parent folder before seeing hidden files.
-9. Close the settings window by clicking 'Apply' and then 'OK'
+6. Enable 'Search for tslint.json'
+7. Close the settings window by clicking 'Apply' and then 'OK'
 
 ## Stylelint
 Enabling linting errors/warnings in Webstorm
