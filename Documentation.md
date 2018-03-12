@@ -264,7 +264,7 @@ Without the plugin:
 
 With the plugin:
 ```html
-<router-link :to="{ name: PageNames.CONTACT, params: {[Params.ID]: 5}}">Contact</router-link>
+<router-link :to="{ name: RouteNames.CONTACT, params: {[Params.ID]: 5}}">Contact</router-link>
 <a :href="$config.getURL(URLNames.TERMS)" target="_blank">terms</a>
 ```
 
