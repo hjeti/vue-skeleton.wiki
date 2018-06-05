@@ -9,25 +9,27 @@
 	2. [Project configuration](#project-configuration)
 	3. [Site configuration](#site-configuration)
 7. [SCSS](#scss)
-8. [Component Structure](#component-structure)
-9. [Vuex store modules](#vuex-store-modules)
-10. [VueExposePlugin](#vueexposeplugin)
-11. [Dependency Injection](#dependency-injection)
-12. [Axios](#axios)
-13. [Gateway](#gateway)
-14. [Using SVGs](#using-svgs)
-15. [Autoprefixer](#autoprefixer)
-16. [Modernizr](#modernizr)
-17. [Asset management](#asset-management)
+8. [Sharing SCSS variables with Java/TypeScript](#sharing-variables-between-scss-and-javatypescript)
+	1. [Using shared variables together with device-state-tracker](#using-shared-variables-together-with-seng-device-state-tracker)
+9. [Component Structure](#component-structure)
+10. [Vuex store modules](#vuex-store-modules)
+11. [VueExposePlugin](#vueexposeplugin)
+12. [Dependency Injection](#dependency-injection)
+13. [Axios](#axios)
+14. [Gateway](#gateway)
+15. [Using SVGs](#using-svgs)
+16. [Autoprefixer](#autoprefixer)
+17. [Modernizr](#modernizr)
+18. [Asset management](#asset-management)
     1. [Types of assets](#types-of-assets)
     2. [Referencing assets processed by webpack](#referencing-assets-processed-by-webpack)
     3. [Referencing static assets](#referencing-static-assets)
-18. [Previewing a build](#previewing-a-build)
-19. [Polyfill configuration](#polyfill-configuration)
-20. [Localization support](#localization-support)
-21. [Application startup](#application-startup)
-22. [Pre-push hooks](#pre-push-hooks)
-23. [Code splitting](#code-splitting)
+19. [Previewing a build](#previewing-a-build)
+20. [Polyfill configuration](#polyfill-configuration)
+21. [Localization support](#localization-support)
+22. [Application startup](#application-startup)
+23. [Pre-push hooks](#pre-push-hooks)
+24. [Code splitting](#code-splitting)
 24. [Setting up a (api)proxy](#setting-up-a-apiproxy)
 25. [Runtime public path](#runtime-public-path)
 
@@ -163,6 +165,36 @@ There are two main SCSS files:
 
 **Note: Make sure that ```utils.scss``` NEVER outputs CSS. Outputting CSS to ```utils.scss``` will add this CSS to
 every component.**
+
+## Sharing variables between SCSS and Java/TypeScript
+Vue skeleton comes with the [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer) support. The skeleton imports by default `mediaQueries.json` which contains a standard set of media queries. This setup plays nicely with the respond-to mixin provided by [seng-scss](https://github.com/mediamonks/seng-scss).
+
+### Using shared variables together with [seng-device-state-tracker](https://github.com/mediamonks/seng-device-state-tracker)
+To use seng-device-state-tracker make sure it is installed first. Add it by running `yarn add seng-device-state-tracker`. The snippet below is a simple example setup using `mediaQueries.json` together with seng-device-state-tracker.
+
+`startUp.js`
+```
+import DeviceStateTracker from 'seng-device-state-tracker';
+import { mediaQueries } from 'data/mediaQueries.json';
+
+...
+Vue.use(VueExposePlugin, {
+    // ... other exposed variables to the VueInstance
+    $deviceStateTracker: new DeviceStateTracker({
+      mediaQueries,
+      deviceState: Object.keys(mediaQueries).reduce(
+        (mediaQueryList, mediaQueryName, index) => ({
+          ...mediaQueryList,
+          [mediaQueryName]: index,
+        }),
+        {},
+      ),
+      showStateIndicator: process.env.NODE_ENV !== 'production',
+    }),
+});
+```
+
+More information on usage can be found here [seng-device-state-tracker](https://github.com/mediamonks/seng-device-state-tracker). 
 
 ## Component structure
 
