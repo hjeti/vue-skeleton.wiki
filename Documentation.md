@@ -58,7 +58,7 @@ After cloning run ```yarn``` in the project root to get started.
 * ```yarn lint:js```: Runs eslint
 * ```yarn lint:ts```: Runs tslint
 * ```yarn lint:scss```: Runs stylelint
-* ```yarn analyze```: Analyze webpack bundle after a build using [Webpack Bundle Analyzer](https://github.com/th0r/webpack-bundle-analyzer)
+* ```yarn analyze```: Analyze webpack bundle using [Webpack Bundle Analyzer](https://github.com/th0r/webpack-bundle-analyzer)
 * ```yarn prettify```: Runs [Prettier](https://prettier.io/)
 
 ## Seng generator templates
