@@ -155,29 +155,50 @@ every component.**
 ## Sharing variables between SCSS and Java/TypeScript
 Vue skeleton comes with the [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer) support. The skeleton imports by default `mediaQueries.json` which contains a standard set of media queries. This setup plays nicely with the respond-to mixin provided by [seng-scss](https://github.com/mediamonks/seng-scss).
 
-### Using shared variables together with [seng-device-state-tracker](https://github.com/mediamonks/seng-device-state-tracker)
-To use seng-device-state-tracker make sure it is installed first. Add it by running `yarn add seng-device-state-tracker`. The snippet below is a simple example setup using `mediaQueries.json` together with seng-device-state-tracker.
+## Using the [seng-device-state-tracker](https://github.com/mediamonks/seng-device-state-tracker)
+The Device State Tracker is implemented by default in the vue-skeleton. The configuration can be 
+found in two places:
 
-`startUp.js`
-```
-import DeviceStateTracker from 'seng-device-state-tracker';
-import { mediaQueries } from 'data/mediaQueries.json';
+* `src/control/startUp.js`: The Device State Tracker is created in the startup.
+* `src/data/mediaQueries.json`: The JSON file where the MediaQueries are defined.
 
-...
-Vue.use(VueExposePlugin, {
-    // ... other exposed variables to the VueInstance
-    $deviceStateTracker: new DeviceStateTracker({
-      mediaQueries,
-      deviceState: Object.keys(mediaQueries).reduce(
-        (mediaQueryList, mediaQueryName, index) => ({
-          ...mediaQueryList,
-          [mediaQueryName]: index,
-        }),
-        {},
-      ),
-      showStateIndicator: process.env.NODE_ENV !== 'production',
+
+### Usage in Vue component
+
+`.js`
+```js
+import { mapState } from 'vuex';
+
+// @vue/component
+export default {
+  name: 'HomePage',
+  computed: {
+    ...mapState({
+      deviceState: state => state.app.deviceState,
     }),
-});
+  },
+};
+
+```
+
+`.vue`
+```html
+<template>
+  <div>
+    <p v-if="deviceState >= DeviceState.MEDIUM">This is only visible on MEDIUM or larger</p>
+  </div>
+</template>
+```
+
+`.scss`
+```scss
+.header {
+    display: none;
+
+    @include respond-to(MEDIUM) {
+      display: block;
+    }
+  }
 ```
 
 More information on usage can be found here [seng-device-state-tracker](https://github.com/mediamonks/seng-device-state-tracker). 
@@ -482,7 +503,6 @@ localization is used:
 
 * `VariableNames.LOCALE_ENABLED`: Enable/Disable localization
 * `VariableNames.LOCALE_ROUTING_ENABLED`: Enable/Disable localized routing (/en/home)
-* `URLNames.LOCALE`: Path to the locale files (Defaults to `${process.env.VERSIONED_STATIC_ROOT}locale/{locale}.json`)
 * `PropertyNames.DEFAULT_LOCALE`: The default locale
 * `PropertyNames.AVAILABLE_LOCALES`: An array with all available locales
 
@@ -491,7 +511,8 @@ url if localized routing is enabled.
 
 `localeConfig.js` contains the config of the i18n manager. 
 
-The locales are loaded by the localeLoader (`util/localeLoader.js`). The i18n-manager uses the localeLoader as a proxy to load the locales. Change the localeLoader if a custom load implementation is required.
+The locales are loaded by the localeLoader (`util/localeLoader.js`). The i18n-manager uses the localeLoader as a proxy to load the locales. The locale files are loaded from `src/data/locale`.
+Change the localeLoader if a custom load implementation is required.
 
 Check the [i18nManager  documentation](https://matteogabriele.gitbooks.io/vue-i18n-manager/content/) for usage within Vue components.
 
