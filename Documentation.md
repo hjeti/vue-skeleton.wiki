@@ -106,7 +106,7 @@ configured out of the box. But there is always room for customization.
 
 #### Project configuration
 
-The project config is located in the `build-tools/config` folder. The project config contains variables that are used by webpack
+The project config is located in `build-tools/config/config.js`. The project config contains variables that are used by webpack
 like the environment variables, location of the index file and the version path. If the site is running in a
 subfolder on the server it's possible to change the publicpath to avoid problems.
 
@@ -129,10 +129,9 @@ All the app configuration related files are stored in `src/config`:
 * `config.js`: Contains the config and the environment logic. The environment is set based on the host.
 This configuration already has some common configuration set like:
      * API path
-     * locale path
      * default locale
-     * disabled locale routing
-     * disabled locale
+     * enable locale routing
+     * enable localization
 * `configManager`: Is available using Dependency Injection reference `data/Injectables.js`.Check the [documentation](https://rawgit.com/MediaMonks/seng-config/master/doc/typedoc/classes/_lib_configmanager_.configmanager.html) for all available methods.
 * `localeConfig.js`: Contains the locale config.
 
