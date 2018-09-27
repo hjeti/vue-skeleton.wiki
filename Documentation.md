@@ -78,8 +78,7 @@ Optional variables:
 
 1. `props`: List of props
 2. `components`: List of components
-3. `connected`: Do you want to use veux-connect?
-4. `lifecycle`: Do you want to add empty lifecycle methods?
+3. `lifecycle`: Do you want to add empty lifecycle methods?
 
 * page (```sg page <name>```): Creates a page
 
@@ -87,21 +86,9 @@ Optional variables:
 
 1. `props`: List of props
 2. `components`: List of components
-3. `connected`: Do you want to use veux-connect?
-4. `lifecycle`: Do you want to add empty lifecycle methods?
+3. `lifecycle`: Do you want to add empty lifecycle methods?
 
 * store (```sg store <name>```): Creates a store module
-
-Optional variables: 
-
-1. `mutations`: List of mutations in CONSTANT_CASE
-
-* complex-store (```sg complex-store <name>```): Creates a complex store module
-
-Optional variables: 
-
-1. `mutations`: List of mutations in CONSTANT_CASE
-
 
 Check the [seng-generator](https://github.com/mediamonks/seng-generator) [documentation](https://github.com/mediamonks/seng-generator) for detailed information about modifying or adding templates.
 
