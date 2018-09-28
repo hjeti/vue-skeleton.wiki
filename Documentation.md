@@ -178,7 +178,6 @@ export default {
     }),
   },
 };
-
 ```
 
 `.vue`
@@ -215,74 +214,72 @@ A component consists of 4 files:
 
 ## Vuex store modules
 
-It's a best practice to split your data in namespaced modules in [vuex](https://github.com/vuejs/vuex).
-The store seng-generator templates makes it easy to work with modules as the store templates already contain statics for the namespace and the mutation types.
+It's a best practice to split your data modules in [vuex](https://github.com/vuejs/vuex).
+The store seng-generator templates makes it easy to work with modules as the store templates 
+already contain a static for the namespace.
 
-Example of using statics in modules and components:
+A module has the following properties: 
+* `state`: The state of the module. Don't use statics for the state because you can nest the 
+state. Use `mapState` to get values from the state in your component. 
+* `getters`: The getters of the module. Only use getters when you want to transform a value from 
+the state. Use `mapGetters` to access the getters in your component. Don't create a getter for 
+every value in the state. 
+* `mutations`: The mutations of the module. In a mutation you can change the state. Don't use one 
+god mutation (SET) that can change everything in the state. Use `mapMutations` to use your 
+mutations in a component.
+* `actions`: The actions of a module. An action is async in most cases and results in triggering a 
+state change when the action is completed. You should use actions to do a gateway calls instead 
+of doing the gateway call in the component. Don't use actions to just simply trigger mutations 
+use mutations directly instead. Use `mapActions` to use actions in your components. 
 
-`store/module/user.js`:
+Example of setting up a module and using it in a component:
+
+`store/module/app/app.js`:
 ```javascript
-// declare the mutation types for use in the mutations object and in the index.js
-export const SET_FIRST_NAME = 'setFirstName';
-export const SET_LAST_NAME = 'setLastName';
+// The namespace used to prefix actions, getters and mutations
+const namespace = 'app';
+
+// Statics are not grouped in objects. Just export a single string for each static you define
+export const SET_DEVICE_STATE = `${namespace}/setDeviceState`;
 
 export default {
-  namespaced: true,
   state: {
-    firstName: '',
-    lastName: '',
+    deviceState: null,
   },
-  getters: {
-    fullName: state => `${state.firstName} ${state.lastName}`,
-  },
+  getters: {},
   mutations: {
-    [SET_FIRST_NAME]: (state, payload) => {
-      state.firstName = payload;
-    },
-    [SET_LAST_NAME]: (state, payload) => {
-      state.lastName = payload;
+    [SET_DEVICE_STATE](state, deviceState) {
+      state.deviceState = deviceState;
     },
   },
   actions: {},
 };
 ```
 
-`store/module/index.js`:
-```javascript
-// import the mututation types 
-import user, { SET_FIRST_NAME, SET_LAST_NAME } from './user';
-
-//The namespace of the module. Value has to match with the name used in store/modules.js
-export const UserNamespace = 'user';
-
-// The mutation types for use in the component
-export const UserMutationTypes = {
-  SET_FIRST_NAME: `${UserNamespace}/${SET_FIRST_NAME}`,
-  SET_LAST_NAME: `${UserNamespace}/${SET_LAST_NAME}`,
-};
-
-export default user;
-```
-
 `Component`:
 ```javascript
-import { mapState, mapMutations } from 'vuex';
-import { UserNamespace, UserMutationTypes } from 'store/module/user';
+import { mapState, mapGetters } from 'vuex';
+import {GET_FULL_NAME, SAVE_USER, SET_FIRST_NAME} from '../../store/module/app/app.js';
 
+// @vue/component
 export default {
   name: 'HomePage',
   computed: {
-    ...mapState(UserNamespace, [
-      'firstName',
-      'lastName',
-     ]),
+    ...mapState({
+      deviceState: state => state.app.deviceState,
+    }),
+    ...mapGetters({
+      fullName: GET_FULL_NAME,
+    }),
   },
   methods: {
     ...mapMutations({
-      setFirstName: UserMutationTypes.SET_FIRST_NAME,
-      setLastName: UserMutationTypes.SET_LAST_NAME,
+      setFirstName: SET_FIRST_NAME
     }),
-  },
+    ...mapActions({
+      saveUser: SAVE_USER
+    })
+  }
 };
 ```
 
